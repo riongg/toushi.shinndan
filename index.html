@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>医師向け 投資スタイル診断（全5問）</title>
+
+  <style>
+    :root{
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e5e7eb;
+      --primary: #1d4ed8;
+      --primary2: #2563eb;
+      --soft: #eff6ff;
+      --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+    }
+
+    *{ box-sizing: border-box; }
+
+    body{
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      margin: 0;
+      background: radial-gradient(1200px 600px at 20% 0%, #eef2ff 0%, var(--bg) 55%, #f8fafc 100%);
+      color: var(--text);
+      font-size: 17px;
+    }
+
+    .wrap{
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    .card{
+      background: var(--card);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.10);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+
+    .badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eaf2ff;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+
+    h1{
+      font-size: 20px;
+      margin: 14px 0 8px;
+      line-height: 1.3;
+    }
+
+    p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+      white-space: pre-line;
+    }
+
+    .progress{ margin: 18px 0 12px; }
+
+    .bar{
+      height: 10px;
+      background: #edf0f7;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(229,231,235,.7);
+    }
+
+    .bar > div{
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #2563eb);
+      transition: .25s;
+    }
+
+    .count{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .q{
+      font-size: 16px;
+      margin: 10px 0 14px;
+      color: var(--text);
+    }
+
+    .btns{
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    button.choice{
+      padding: 14px 14px;
+      border: 1px solid rgba(0,0,0,.08);
+      background: #fff;
+      border-radius: 16px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      color: var(--text);
+      transition: transform .06s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+
+    button.choice:hover{
+      border-color: rgba(29,78,216,.45);
+      box-shadow: 0 10px 22px rgba(29,78,216,.14);
+    }
+
+    button.choice:active{ transform: translateY(1px); }
+
+    .row{
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .ghost{
+      flex: 1;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .primary{
+      flex: 1;
+      padding: 12px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(90deg, #1d4ed8, #2563eb);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 900;
+      letter-spacing: .02em;
+      box-shadow: 0 14px 25px rgba(29,78,216,.25);
+    }
+
+    .result-title{
+      font-size: 18px;
+      margin: 12px 0 6px;
+      font-weight: 900;
+    }
+
+    .result-type{
+      font-size: 22px;
+      margin: 0 0 10px;
+      font-weight: 900;
+      letter-spacing: .01em;
+    }
+
+    .pill{
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #f1f5ff;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 800;
+      margin: 8px 0 14px;
+      border: 1px solid rgba(37,99,235,.12);
+    }
+
+    .cta{
+      margin-top: 16px;
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #f4f8ff 0%, #ffffff 80%);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+
+    .small{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    a{
+      color: #1d4ed8;
+      text-decoration: none;
+      font-weight: 900;
+    }
+    a:hover{ text-decoration: underline; }
+
+    @media (max-width: 480px){
+      .wrap{ padding: 22px 14px 34px; }
+      .card{ padding: 18px 16px; border-radius: 16px; }
+      h1{ font-size: 19px; }
+      button.choice{ font-size: 14.5px; }
+    }
+    /* ✅ 結果画面の本文を読みやすく */
+.result-type { font-weight: 900 !important; }
+.result-title { font-weight: 900 !important; }
+
+.cta b { font-weight: 700 !important; }
+
+p { font-weight: 400 !important; }
+.small { font-weight: 400 !important; }
+
+/* リンクは太すぎると読みにくいので少し落とす */
+a { font-weight: 700 !important; }
+
+.result-img {
+  width: 260px;      /* ← 好きなサイズに調整 */
+  max-width: 100%;
+  display: block;
+  margin: 16px auto; /* 中央寄せ */
+}
+
+.reason-list{
+  margin: 10px 0 0;
+  padding-left: 18px;
+}
+
+.reason-list li{
+  margin-bottom: 10px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.highlight{
+  color: #1d4ed8;      /* ← 青字で強調 */
+  font-weight: 800;
+}
+
+.emphasis-text {
+  font-size: 17.5px;
+  font-weight: 800;
+  color: #1d4ed8;   /* 青で締める */
+  line-height: 1.9;
+  display: block;
+}
+.emphasis-text {
+  font-size: 16.5px;   /* ← ここが一番効く */
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.9;
+  display: block;
+}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card" id="app"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        text: "投資にかけられる時間はどれくらいありますか？",
+        options: [
+          { label: "A. ほぼない（当直・忙しくて管理できない）", pick: "A" },
+          { label: "B. 月1回くらいなら見直せる", pick: "B" },
+          { label: "C. 週1回以上チェックして調整したい", pick: "C" },
+        ],
+      },
+      {
+        text: "あなたの投資経験は？",
+        options: [
+          { label: "A. 全くの初心者（これから始める）", pick: "A" },
+          { label: "B. 少しだけ（なんとなく積立している）", pick: "B" },
+          { label: "C. ある程度（自分なりのやり方がある）", pick: "C" },
+        ],
+      },
+      {
+        text: "どれくらいのリターン（利益）を期待しますか？",
+        options: [
+          { label: "A. ゆっくりでOK、できるだけ安定がいい", pick: "A" },
+          { label: "B. 安定しつつ、少し早く増やしたい", pick: "B" },
+          { label: "C. 多少波があっても早く大きく増やしたい", pick: "C" },
+        ],
+      },
+      {
+        text: "どのくらいのリスクを取ることに抵抗がありますか？",
+        options: [
+          { label: "A. リスクはできるだけ避けたい", pick: "A" },
+          { label: "B. 多少なら受け入れられる", pick: "B" },
+          { label: "C. リスクがあっても攻めたい", pick: "C" },
+        ],
+      },
+      {
+        text: "投資に使えるお金はどれくらい？",
+        options: [
+          { label: "A. 少額から試したい", pick: "A" },
+          { label: "B. 中くらい（無理なく積立＋検討）", pick: "B" },
+          { label: "C. しっかり運用してリターンを狙いたい", pick: "C" },
+        ],
+      },
+    ];
+
+    const results = {
+      A: {
+        type: "コアラ｜堅実タイプ",
+        image:"images/koala.jpg",
+        desc: "あなたは慎重に、リスクを抑えながらコツコツと資産を増やししていきたい堅実派。",
+        detail:
+          "忙しいあなたに相性が良いのは、日々の値動きに振り回されない『仕組みで回せる資産形成』が向いています。\n" +
+          "定期預金や債券などに合わせ、長期で安定した収入を目指す不動産投資は相性◎。管理を任せられる不動産投資は、本業に集中でき、時間を取られにくいのが強みです。\n\n✔️安定重視\n✔️長期的にコツコツ増やしたい\n✔️時間を取られにくい\n",
+        next:
+          "本業に集中しながら、長期で安定した収入を目指すスタイル。信用力のある属性を活かし、毎月のキャッシュフローをシミュレーションしながら、長期的に運用しましょう。"
+      },
+      B: {
+        type: "ゾウ｜バランスタイプ",
+        image:"images/elephant.jpg",
+        desc: "安定とリターンのバランスを取りながら、着実に資産を増やしていきたいバランス派",
+        detail:
+          "相性が良いのは　投資信託＋不動産投資 の組み合わせ。\n" +
+          "流動性のある資産を運用しながら、不動産で安定した家賃収入を作ると、資産形成が安定しやすくなります。\n\n✔️管理を任せられ手間がかからない\n\✔️安定したキャッシュフローを作りやすい\n✔️リスクを分散できる",
+        next:
+          "『投資信託×家賃収入』で毎月の収支をシミュレーションし、安定したキャッシュフローを作りましょう。、"
+      },
+      C: {
+        type: "チーター｜攻め×加速タイプ",
+         image:"images/cheetah.jpg",
+        desc: "スピード重視で、成長志向の攻めるチャレンジ派。",
+        detail:
+          "収入と成長のバランスを意識しながら、レバレッジ効果を上手く活用できる不動産投資（融資活用）が相性◎。\n\n" +
+          "『収支』『出口戦略』が超重要。長期的な運用で出口まで想定する事がポイント。\n✔️安定と成長の両立\n✔️レバレッジ効果を活用\n✔️リスクを分散できる",
+        next:
+          "安定した収入を確保しつつ、成長も狙えるよう、レバレッジ効果を活用していきましょう。"
+      },
+    };
+
+    let step = -1;
+    let answers = [];
+    let counts = { A: 0, B: 0, C: 0 };
+
+    const app = document.getElementById("app");
+
+    function renderTop(){
+      app.innerHTML = `
+        <span class="badge">無料診断（全${questions.length}問）</span>
+        <h1>医師向け 投資スタイル診断</h1>
+        <p>忙しい医師でも続けやすい資産形成を、5つの質問で判定します。</p>
+
+        <div class="progress">
+          <div class="bar"><div style="width:0%"></div></div>
+          <div class="count"><span>0/${questions.length}</span><span>所要時間：約30秒</span></div>
+        </div>
+
+        <button class="primary" style="width:100%" onclick="start()">診断をはじめる</button>
+        <div class="small">※本診断は一般的な傾向を示すもので、特定の金融商品の勧誘を目的とするものではありません。</div>
+      `;
+    }
+
+    function start(){
+      step = 0;
+      answers = [];
+      counts = { A: 0, B: 0, C: 0 };
+      renderQuestion();
+    }
+
+    function renderQuestion(){
+      const q = questions[step];
+      const pct = Math.round((step / questions.length) * 100);
+
+      app.innerHTML = `
+        <div class="progress">
+          <div class="bar"><div style="width:${pct}%"></div></div>
+          <div class="count"><span>${step+1}/${questions.length}</span><span>質問</span></div>
+        </div>
+
+        <div class="q"><b>Q${step+1}.</b> ${q.text}</div>
+
+        <div class="btns">
+          ${q.options.map((opt, i) => `
+            <button class="choice" onclick="choose(${i})">${opt.label}</button>
+          `).join("")}
+        </div>
+
+        <div class="row">
+          <button class="ghost" onclick="back()" ${step===0 ? "disabled" : ""}>戻る</button>
+          <button class="ghost" onclick="restart()">最初から</button>
+        </div>
+      `;
+    }
+
+    function choose(index){
+      const pick = questions[step].options[index].pick;
+      answers[step] = pick;
+      counts[pick]++;
+
+      step++;
+      if(step >= questions.length) renderResult();
+      else renderQuestion();
+    }
+
+    function back(){
+      if(step <= 0) return;
+
+      const prevStep = step - 1;
+      const prevPick = answers[prevStep];
+      counts[prevPick]--;
+
+      answers.pop();
+      step--;
+      renderQuestion();
+    }
+
+    function renderResult(){
+      const winner = decideWinner();
+      const r = results[winner];
+
+      const ctaLinkMain = "https://forms.gle/f9kw8nPbcntdXaSH9";
+      const ctaLinkSub  = "https://forms.gle/f9kw8nPbcntdXaSH9";
+
+      app.innerHTML = `
+        <span class="badge">結果発表！</span>
+        <div class="result-title">あなたに合う投資方法はこれ！</div>
+        <div class="result-type">${r.type}</div>
+        <img src="${r.image}" class="result-img">
+        <div class="pill">A:${counts.A} / B:${counts.B} / C:${counts.C}</div>
+
+        <p>${r.desc}</p>
+        <p style="margin-top:10px;">${r.detail}</p>
+
+       <div class="cta">
+  <!-- 成功させるポイント（箱なし） -->
+<b>成功させるポイント</b>
+<p style="margin-top:6px;">
+  本業に集中しながら、長期で安定した資産形成を行うためには、
+  無理のない借入と、毎月のキャッシュフローを把握した運用が重要です。
+</p>
+
+
+<div class="cta">
+  <b>不動産投資が医師に合いやすい理由</b>
+
+  <ul class="reason-list" style="margin-top:10px;">
+    <li>
+      <span class="highlight">忙しくても管理を任せられる</span><br>
+      当直や不規則な勤務でも、管理会社に任せることで時間を取られにくい
+    </li>
+
+    <li>
+      <span class="highlight">家賃収入でキャッシュフローを作りやすい</span><br>
+      毎月の収入が見込みやすく、長期で安定した資産形成につながる
+    </li>
+
+    <li>
+      <span class="highlight">融資条件が有利になりやすい</span><br>
+      医師という信用力の高い属性を活かし、好条件で融資を組みやすい
+    </li>
+  </ul>
+</div>
+
+          <p style="margin-top:6px;">${r.next}</p>
+
+          <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+            <a href="${ctaLinkMain}" target="_blank" style="
+              flex:1; min-width:220px; display:inline-block; text-align:center;
+              padding:12px; border-radius:14px; background:linear-gradient(90deg,#1d4ed8,#2563eb);
+              color:#fff; font-weight:900; text-decoration:none;
+            ">不動産投資とは？</a>
+
+           <a href="${ctaLinkSub}" target="_blank" style="
+              flex:1; min-width:220px; display:inline-block; text-align:center;
+              padding:12px; border-radius:14px; border:1px solid #e5e7eb;
+              background:#fff; color:#1d4ed8; font-weight:900; text-decoration:none;
+            ">収支シミュレーションを見る</a>
+          </div>
+
+          <div class="small" style="margin-top:10px;">
+            ※所要時間1分／匿名OK／診断結果の受け取りだけでも大丈夫です
+          </div>
+
+          <p style="margin-top:12px; text-align:center;">
+            <a href="#" onclick="restart()">もう一度診断する →</a>
+          </p>
+        </div>
+
+        <div class="small">※投資には元本割れのリスクがあります。無理のない範囲でご判断ください。</div>
+      `;
+    }
+
+    function restart(){
+      renderTop();
+    }
+
+    function decideWinner(){
+      const max = Math.max(counts.A, counts.B, counts.C);
+      const candidates = Object.keys(counts).filter(k => counts[k] === max);
+      if(candidates.includes("B")) return "B";
+      return candidates[0];
+    }
+
+    renderTop();
+  </script>
+</body>
+</html>
